@@ -11,16 +11,19 @@
   endcomment
   assign sm_filled = ''
   assign t = title | strip_html | downcase
+  if icon == 'none'
+    assign t = ''
+  endif
   if t contains 'size' or t contains 'sizing'
     assign sm_filled = 'ruler'
+  elsif t contains 'ship' or t contains 'turnaround' or t contains 'express'
+    assign sm_filled = 'truck'
   elsif t contains 'press' or t contains 'temp' or t contains 'time and'
     assign sm_filled = 'press'
   elsif t contains 'care' or t contains 'wash'
     assign sm_filled = 'washer'
   elsif t contains 'disclaimer' or t contains 'policy' or t contains 'return'
     assign sm_filled = 'heart'
-  elsif t contains 'ship' or t contains 'turnaround'
-    assign sm_filled = 'truck'
   elsif t contains 'application' or t contains 'apply'
     assign sm_filled = 'shield'
   endif

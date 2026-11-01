@@ -65,6 +65,16 @@
       },
       {
         "type": "header",
+        "content": "Collection families"
+      },
+      {
+        "type": "textarea",
+        "id": "sm_collection_families",
+        "label": "Related collection pills",
+        "info": "One line per family: Label=/collections/x, Label=/collections/y. Every collection a line links to shows the whole line as pills under its title. Labels can't contain commas."
+      },
+      {
+        "type": "header",
         "content": "FAQ"
       },
       {

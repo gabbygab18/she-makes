@@ -6,18 +6,21 @@
   request lands in the shop's inbox like any other message — every tile that
   is ticked arrives as its own line ("Apparel: Hoodies — Yes").
 
-  Shopify's contact form cannot carry a file, so step four asks for the
-  artwork as a reply to the quote email, with a box for a link if the design
-  already lives somewhere online.
+  Shopify's contact form cannot carry a file, so step four sends the artwork
+  straight to the shop's Cloudinary account the moment it is picked, and the
+  quote carries the file's link. With no Cloudinary account set, it asks for
+  the artwork as a reply to the quote email instead. Either way there is a box
+  for a link if the design already lives somewhere online.
 
   The tiles are checkboxes inside their labels; the stylesheet draws the
-  picked state from `:has(:checked)`. No script.
+  picked state from `:has(:checked)`. The only script is the upload.
 {% endcomment %}
 
 {%- liquid
   assign apparel = section.blocks | where: 'type', 'apparel'
   assign places = section.blocks | where: 'type', 'location'
   assign trust = section.blocks | where: 'type', 'trust'
+  assign step = 0
 -%}
 
 <div class="sm-quote">
@@ -62,9 +65,21 @@
       </div>
 
       {%- form 'contact', id: 'sm-quote-form', class: 'sm-quote__form' -%}
-        {%- if form.posted_successfully? -%}
+        {%- liquid
+          # Steps 4 and 5 sit outside the form, where `form` is gone — keep what they need.
+          assign quote_sent = form.posted_successfully?
+          assign quote_name = form.name
+          assign quote_email = form.email
+          assign quote_body = form.body
+          assign quote_email_error = false
+          if form.errors contains 'email'
+            assign quote_email_error = true
+          endif
+        -%}
+        {%- if quote_sent -%}
           <p class="sm-footer__success" role="status">{{ section.settings.success }}</p>
-        {%- elsif form.errors -%}
+        {%- else -%}
+        {%- if form.errors -%}
           <p class="sm-cart__error" role="alert">{{ form.errors | default_errors }}</p>
         {%- endif -%}
 
@@ -73,7 +88,7 @@
         {%- if apparel.size > 0 -%}
           <fieldset class="sm-quote__step">
             <legend class="sm-quote__legend">
-              <span class="sm-quote__num" aria-hidden="true">1</span>
+              {%- assign step = step | plus: 1 -%}<span class="sm-quote__num" aria-hidden="true">{{ step }}</span>
               <span>
                 <span class="sm-quote__title">{{ section.settings.step1_title }}</span>
                 <span class="sm-quote__hint">{{ section.settings.step1_hint }}</span>
@@ -93,7 +108,7 @@
                   endif
                 -%}
                 <label class="sm-quote__tile" {{ block.shopify_attributes }}>
-                  <input class="visually-hidden" type="checkbox" name="contact[Apparel: {{ block.settings.label | escape }}]" value="Yes">
+                  <input class="visually-hidden" type="checkbox" name="contact[Apparel: {{ block.settings.label | remove: '[' | remove: ']' | escape }}]" value="Yes">
                   {%- if pic != blank -%}
                     <img class="sm-quote__tile-photo" src="{{ pic }}" alt="" loading="lazy" width="300" height="300">
                   {%- else -%}
@@ -108,7 +123,7 @@
 
         <fieldset class="sm-quote__step">
           <legend class="sm-quote__legend">
-            <span class="sm-quote__num" aria-hidden="true">2</span>
+            {%- assign step = step | plus: 1 -%}<span class="sm-quote__num" aria-hidden="true">{{ step }}</span>
             <span>
               <span class="sm-quote__title">{{ section.settings.step2_title }}</span>
               <span class="sm-quote__hint">{{ section.settings.step2_hint }}</span>
@@ -130,7 +145,7 @@
         {%- if places.size > 0 -%}
           <fieldset class="sm-quote__step">
             <legend class="sm-quote__legend">
-              <span class="sm-quote__num" aria-hidden="true">3</span>
+              {%- assign step = step | plus: 1 -%}<span class="sm-quote__num" aria-hidden="true">{{ step }}</span>
               <span>
                 <span class="sm-quote__title">{{ section.settings.step3_title }}</span>
                 <span class="sm-quote__hint">{{ section.settings.step3_hint }}</span>
@@ -140,7 +155,7 @@
             <div class="sm-quote__tiles sm-quote__tiles--places">
               {%- for block in places -%}
                 <label class="sm-quote__tile" {{ block.shopify_attributes }}>
-                  <input class="visually-hidden" type="checkbox" name="contact[Print location: {{ block.settings.label | escape }}]" value="Yes">
+                  <input class="visually-hidden" type="checkbox" name="contact[Print location: {{ block.settings.label | remove: '[' | remove: ']' | escape }}]" value="Yes">
                   <svg class="sm-quote__tee" viewBox="0 0 48 48" aria-hidden="true">
                     <path d="M17 6 9 10 4 18l6 3 2-3v24h24V18l2 3 6-3-5-8-8-4c-1.5 2.6-4 4-7 4s-5.5-1.4-7-4Z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
                     {%- case block.settings.mark -%}
@@ -156,21 +171,26 @@
             </div>
           </fieldset>
         {%- endif -%}
-
+        {%- endif -%}
       {%- endform -%}
 
       {%- comment -%}
-        Steps 4 and 5 sit outside the <form> and join it with `form=""`: the
-        HulkApps upload form in step 4 is a form of its own, and a form inside a
-        form is thrown away by the browser.
+        Steps 4 and 5 sit outside the <form> and join it with `form=""`.
       {%- endcomment -%}
+      {%- unless quote_sent -%}
+      {%- liquid
+        assign upload_on = false
+        if section.settings.cloudinary_cloud != blank and section.settings.cloudinary_preset != blank
+          assign upload_on = true
+        endif
+      -%}
       <div class="sm-quote__form sm-quote__form--rest">
         <fieldset class="sm-quote__step">
           <legend class="sm-quote__legend">
-            <span class="sm-quote__num" aria-hidden="true">4</span>
+            {%- assign step = step | plus: 1 -%}<span class="sm-quote__num" aria-hidden="true">{{ step }}</span>
             <span>
               <span class="sm-quote__title">{{ section.settings.step4_title }}</span>
-              {%- if section.settings.upload_form_id != blank -%}
+              {%- if upload_on -%}
                 <span class="sm-quote__hint">{{ section.settings.step4_hint }}</span>
               {%- else -%}
                 <span class="sm-quote__hint">{{ section.settings.step4_hint_link }}</span>
@@ -179,9 +199,13 @@
           </legend>
 
           <div class="sm-quote__artwork">
-            {%- if section.settings.upload_form_id != blank -%}
-              {%- comment -%} The HulkApps app embed fills this in: the file goes to the HulkApps inbox. {%- endcomment -%}
-              <div class="sm-quote__upload pxFormGenerator" id="{{ section.settings.upload_form_id | escape }}"></div>
+            {%- if upload_on -%}
+              <div class="sm-field">
+                <label for="sm-quote-file">Upload your design <em>(up to 10 MB each)</em></label>
+                <input id="sm-quote-file" type="file" multiple accept=".png,.jpg,.jpeg,.pdf,.ai,.eps,.svg">
+                <p class="sm-quote__upload-status" id="sm-quote-file-status" role="status" aria-live="polite"></p>
+                <input type="hidden" id="sm-quote-file-urls" form="sm-quote-form" name="contact[Artwork files]">
+              </div>
             {%- endif -%}
             <div class="sm-field">
               <label for="sm-quote-link">Or paste a link to your design <em>(optional)</em></label>
@@ -192,7 +216,7 @@
 
         <fieldset class="sm-quote__step">
           <legend class="sm-quote__legend">
-            <span class="sm-quote__num" aria-hidden="true">5</span>
+            {%- assign step = step | plus: 1 -%}<span class="sm-quote__num" aria-hidden="true">{{ step }}</span>
             <span>
               <span class="sm-quote__title">{{ section.settings.step5_title }}</span>
               <span class="sm-quote__hint">{{ section.settings.step5_hint }}</span>
@@ -202,11 +226,11 @@
           <div class="sm-quote__row">
             <div class="sm-field">
               <label for="sm-quote-name">Full name <span aria-hidden="true">*</span></label>
-              <input id="sm-quote-name" form="sm-quote-form" type="text" name="contact[name]" autocomplete="name" placeholder="e.g. Sarah Johnson" value="{{ form.name }}" required>
+              <input id="sm-quote-name" form="sm-quote-form" type="text" name="contact[name]" autocomplete="name" placeholder="e.g. Sarah Johnson" value="{{ quote_name | escape }}" required>
             </div>
             <div class="sm-field">
               <label for="sm-quote-email">Email address <span aria-hidden="true">*</span></label>
-              <input id="sm-quote-email" form="sm-quote-form" type="email" name="contact[email]" autocomplete="email" placeholder="e.g. sarah@youremail.com" value="{{ form.email }}" required>
+              <input id="sm-quote-email" form="sm-quote-form" type="email" name="contact[email]" autocomplete="email" placeholder="e.g. sarah@youremail.com" value="{{ quote_email | escape }}" required{% if quote_email_error %} aria-invalid="true"{% endif %}>
             </div>
           </div>
 
@@ -217,7 +241,7 @@
             </summary>
             <div class="sm-field">
               <label class="visually-hidden" for="sm-quote-body">Additional notes</label>
-              <textarea id="sm-quote-body" form="sm-quote-form" name="contact[body]" rows="4">{{ form.body }}</textarea>
+              <textarea id="sm-quote-body" form="sm-quote-form" name="contact[body]" rows="4">{{ quote_body | escape }}</textarea>
             </div>
           </details>
         </fieldset>
@@ -230,6 +254,55 @@
           <p class="sm-quote__small">{{ section.settings.small_print }}</p>
         {%- endif -%}
       </div>
+
+      {%- if upload_on -%}
+        <script>
+          // Each picked file goes straight up to Cloudinary; its link rides along in the quote email.
+          (() => {
+            const input = document.getElementById('sm-quote-file');
+            const status = document.getElementById('sm-quote-file-status');
+            const field = document.getElementById('sm-quote-file-urls');
+            const endpoint = 'https://api.cloudinary.com/v1_1/{{ section.settings.cloudinary_cloud | strip | url_encode }}/auto/upload';
+            const preset = {{ section.settings.cloudinary_preset | strip | json }};
+            const MAX = 10 * 1024 * 1024;
+            const urls = [];
+            let pending = 0;
+            let skipped = '';
+
+            const show = (text) => { status.textContent = [text, skipped].filter(Boolean).join(' '); };
+
+            input.addEventListener('change', () => {
+              skipped = '';
+              for (const file of input.files) {
+                if (file.size > MAX) { skipped += `${file.name} is over 10 MB — paste a Drive or Dropbox link below instead. `; show(''); continue; }
+                pending += 1;
+                show(`Uploading ${file.name}…`);
+                const body = new FormData();
+                body.append('file', file);
+                body.append('upload_preset', preset);
+                fetch(endpoint, { method: 'POST', body })
+                  .then((res) => res.json())
+                  .then((data) => {
+                    if (!data.secure_url) throw new Error(data.error?.message || 'Upload failed');
+                    urls.push(data.secure_url);
+                    field.value = urls.join(', ');
+                    show(`Uploaded: ${urls.length} file${urls.length > 1 ? 's' : ''}.`);
+                  })
+                  .catch(() => show(`${file.name} didn't upload — try again, or paste a link below.`))
+                  .finally(() => { pending -= 1; });
+              }
+              input.value = '';
+            });
+
+            document.getElementById('sm-quote-form')?.addEventListener('submit', (event) => {
+              if (!pending) return;
+              event.preventDefault();
+              show('Still uploading — one moment, then press the button again.');
+            });
+          })();
+        </script>
+      {%- endif -%}
+      {%- endunless -%}
     </div>
   </div>
 </div>
@@ -257,9 +330,15 @@
     { "type": "textarea", "id": "step4_hint_link", "label": "Step 4 hint without the upload form", "default": "Reply to our quote email with your design, logo or idea — PNG, JPG, PDF, AI, EPS or SVG. Already online? Paste the link below." },
     {
       "type": "text",
-      "id": "upload_form_id",
-      "label": "HulkApps upload form ID",
-      "info": "A HulkApps form with an Email field and a File upload field. The ID is in its embed code: <div class=\"pxFormGenerator\" id=\"THIS-PART\">. Empty shows the link box only."
+      "id": "cloudinary_cloud",
+      "label": "Cloudinary cloud name",
+      "info": "From the Cloudinary dashboard. With an upload preset below, step 4 gets a file upload; empty shows the link box only."
+    },
+    {
+      "type": "text",
+      "id": "cloudinary_preset",
+      "label": "Cloudinary upload preset",
+      "info": "An unsigned upload preset (Settings → Upload → Upload presets). Limit it to png, jpg, pdf, ai, eps, svg."
     },
     { "type": "text", "id": "step5_title", "label": "Step 5", "default": "Your details" },
     { "type": "text", "id": "step5_hint", "label": "Step 5 hint", "default": "So we can send you your quote." },

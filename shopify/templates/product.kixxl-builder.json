@@ -212,10 +212,7 @@
     },
     "extras": {
       "type": "sm-product-extras",
-      "settings": {
-        "cta_url": "/collections/custom?view=choose",
-        "cta2_url": "/collections?view=dtf"
-      }
+      "settings": {}
     },
     "reviews_app": {
       "type": "apps",

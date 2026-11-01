@@ -58,10 +58,12 @@ function useCountUp(duration = 1600) {
 
 function Stat({ value, label, icon = '', note = '', url = '' }) {
     // Every figure counts up together, keeping its decimals: "1–2" rises as
-    // a range, "4.9/5" as a score. The "/5" a score is out of stays put.
+    // a range, "4.9/5" as a score. The "/5" a score is out of stays put, and
+    // "3,000+" keeps its comma.
     const [progress, ref] = useCountUp();
-    const shown = String(value ?? '').replace(/(\/?)(\d+(?:\.(\d+))?)/g, (whole, slash, n, dec = '') =>
-        slash ? whole : (Number(n) * progress).toFixed(dec.length));
+    const shown = String(value ?? '').replace(/(\/?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?/g, (whole, slash, n, dec = '') =>
+        slash ? whole : (Number(n.replace(/,/g, '') + (dec && '.' + dec)) * progress)
+            .toLocaleString('en-US', { minimumFractionDigits: dec.length, maximumFractionDigits: dec.length, useGrouping: n.includes(',') }));
 
     return (
         <div className="sm-stats__cell" ref={ref}>

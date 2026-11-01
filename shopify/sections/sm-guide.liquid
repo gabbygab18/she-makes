@@ -43,9 +43,9 @@
         {%- for block in facts -%}
           <div class="sm-guide__fact" {{ block.shopify_attributes }}>
             {%- if block.settings.image != blank -%}
-              <img class="sm-guide__fact-photo" src="{{ block.settings.image | image_url: width: 400 }}" alt="" loading="lazy">
+              <img class="sm-guide__fact-photo" src="{{ block.settings.image | image_url: width: 400 }}" alt="" width="400" height="{{ 400 | divided_by: block.settings.image.aspect_ratio | round }}" loading="lazy">
             {%- elsif block.settings.image_asset != blank -%}
-              <img class="sm-guide__fact-photo" src="{{ block.settings.image_asset | asset_url }}" alt="" loading="lazy">
+              <img class="sm-guide__fact-photo" src="{{ block.settings.image_asset | asset_url }}" alt="" width="400" height="400" loading="lazy">
             {%- elsif block.settings.icon != blank and block.settings.icon != 'none' -%}
               <span class="sm-guide__fact-icon" aria-hidden="true">{% render 'sm-icon', name: block.settings.icon %}</span>
             {%- endif -%}
@@ -68,7 +68,8 @@
       </p>
     {%- endif -%}
 
-    {%- if section.settings.jump_label != blank -%}
+    {%- assign jump_steps = section.blocks | where: 'type', 'step' -%}
+    {%- if section.settings.jump_label != blank and jump_steps.size > 0 -%}
       <p class="sm-guide__jump">
         <a class="sm-button sm-button--primary" href="#sm-guide-steps">{{ section.settings.jump_label }} <span aria-hidden="true">&darr;</span></a>
       </p>

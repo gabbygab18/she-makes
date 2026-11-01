@@ -4808,7 +4808,7 @@ a.sm-options__card:hover .sm-options__go { transform: translateX(3px); color: va
 .sm-options__badge {
   position: relative;
   z-index: 1;
-  margin: -13px 0 0;
+  margin: 0;
   padding: 5px 10px;
   border-radius: var(--sm-radius-pill);
   background: var(--sm-block-honey);
@@ -4820,6 +4820,7 @@ a.sm-options__card:hover .sm-options__go { transform: translateX(3px); color: va
   white-space: nowrap;
 }
 
+.sm-options__photo + .sm-options__badge { margin-top: -13px; }
 .sm-options--compare .sm-options__card--featured .sm-options__badge { background: var(--sm-blush); }
 
 .sm-options--compare .sm-options__title { margin: 2px 0 0; font-family: var(--sm-font-display); font-size: 18px; font-weight: 400; line-height: 1.15; }
@@ -12538,7 +12539,7 @@ a.sm-perks__strip:focus-visible { opacity: 0.9; color: #fff; }
 .sm-pagehead__siblings {
   display: flex;
   gap: 8px;
-  justify-content: center;
+  justify-content: safe center;
   margin: 16px auto 0;
   overflow-x: auto;
   scrollbar-width: none;
@@ -12663,6 +12664,13 @@ a.sm-perks__strip:focus-visible { opacity: 0.9; color: #fff; }
 .sm-quote__tile:hover { border-color: var(--sm-brand); }
 .sm-quote__tile:has(:checked) { border: 2px solid var(--sm-brand); background: var(--sm-block-sage); }
 .sm-quote__tile:has(:focus-visible) { outline: 2px solid var(--sm-brand); outline-offset: 2px; }
+/* Browsers without :has() still mark the pick, on the label under it. */
+.sm-quote__tile input:checked ~ .sm-quote__tile-label { color: var(--sm-brand); text-decoration: underline; }
+.sm-quote__tile input:focus-visible ~ .sm-quote__tile-label { outline: 2px solid var(--sm-brand); outline-offset: 2px; }
+@supports selector(:has(*)) {
+  .sm-quote__tile input:checked ~ .sm-quote__tile-label { color: var(--sm-ink); text-decoration: none; }
+  .sm-quote__tile input:focus-visible ~ .sm-quote__tile-label { outline: none; }
+}
 
 .sm-quote__tile-photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
 
@@ -12703,7 +12711,8 @@ a.sm-perks__strip:focus-visible { opacity: 0.9; color: #fff; }
 
 .sm-quote__artwork .sm-field { width: 100%; max-width: 420px; }
 .sm-quote__form--rest { margin-top: 30px; }
-.sm-quote__upload { width: 100%; }
+.sm-quote__upload-status { margin: 6px 0 0; font-size: 13px; color: var(--sm-ink-muted); }
+.sm-quote__upload-status:empty { display: none; }
 
 .sm-quote__notes { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--sm-block-sage); }
 .sm-quote__notes summary { display: grid; cursor: pointer; list-style: none; }

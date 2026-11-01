@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "sm_collection_families": "Custom UV DTF=/collections/custom-uv-dtf, Cup Wraps + Decals=/collections/uv-dtf, Ornament & Santa Tray UV DTF=/collections/ornaments, Keychain UV DTF=/collections/keychain-uv-dtf-decals, Bookmark UV DTF=/collections/bookmark-uv-dtf-decals",
     "sm_free_shipping_threshold": 15000,
     "final_price_color": "#8c0137",
     "final_price_weight": true,
