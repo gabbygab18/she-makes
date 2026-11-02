@@ -4673,6 +4673,7 @@ button.sm-faq__question {
 .sm-options__head { max-width: 62ch; margin-bottom: 20px; }
 .sm-options__head .sm-heading { margin: 8px 0 0; }
 .sm-options__intro { margin: 10px 0 0; }
+.sm-options__intro a { color: var(--sm-brand); text-decoration: underline; text-underline-offset: 3px; }
 
 .sm-options {
   display: grid;

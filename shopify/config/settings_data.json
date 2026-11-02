@@ -470,7 +470,7 @@
             "settings": {
               "heading": "Shop",
               "menu": "new-theme-menu",
-              "links": "NEW Arrivals | /collections/newly-added\nCustom Transfers | /collections/custom\nReady to Press | /collections?view=dtf\nBlanks | /collections?view=blanks\nSpeciality Transfers | /collections/speciality-transfers",
+              "links": "NEW Arrivals | /collections/newly-added\nCustom Transfers | /collections/custom?view=choose\nReady to Press | /collections?view=dtf\nBlanks | /collections?view=blanks\nSpeciality Transfers | /collections/speciality-transfers",
               "hide_titles": "ALL Collections - DTF",
               "extra_label": "Ready to Press Transfers",
               "extra_url": "/collections",
@@ -516,7 +516,7 @@
             "type": "nav",
             "settings": {
               "label": "Custom Transfers",
-              "url": "/collections/custom",
+              "url": "/collections/custom?view=choose",
               "children": "DTF Transfers (heat press) | /collections/custom-dtf-for-fabric\nUV DTF (stick and apply) | /collections/custom-uv-dtf"
             }
           },
