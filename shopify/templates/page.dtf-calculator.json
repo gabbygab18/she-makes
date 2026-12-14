@@ -1,9 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "sm-calculator",
-      "settings": {}
+      "settings": {
+        "eyebrow": "Help",
+        "heading": "DTF *cost estimator*",
+        "body": "Enter each design's size and how many you need. We'll work out how many gang sheets that takes and what it costs.",
+        "note": "",
+        "gap": "0.25",
+        "dtf_label": "DTF",
+        "dtf_product": "auto-gang-sheet-builder-tool-custom-dtf",
+        "dtf_width": 22.5,
+        "dtf_url": "",
+        "uv_label": "UV DTF",
+        "uv_product": "custom-uv-dtf-sheet-builder-copy",
+        "uv_width": 11,
+        "uv_url": ""
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

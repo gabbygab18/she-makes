@@ -101,7 +101,15 @@
 </div>
 {%- endcapture -%}
 
-{% render 'sm-island', name: 'gang-calculator', props: props, fallback: fallback %}
+{%- comment -%}
+  No product picked: the island would mount with nothing to price and render
+  nothing, wiping the fallback and its theme-editor hint. Show the fallback.
+{%- endcomment -%}
+{%- if modes == '' -%}
+  {{ fallback }}
+{%- else -%}
+  {% render 'sm-island', name: 'gang-calculator', props: props, fallback: fallback %}
+{%- endif -%}
 
 {% schema %}
 {

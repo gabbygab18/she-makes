@@ -180,7 +180,20 @@ export default function GangCalculator({
 
     const mode = usable[Math.min(modeIndex, usable.length - 1)];
 
-    if (!mode) return null;
+    // A product is picked but no variant names a length ("Small", "Default
+    // Title"): say so, rather than render nothing.
+    if (!mode) {
+        return (
+            <div className="sm-section sm-calc">
+                <div className="sm-container">
+                    <p className="sm-calc__error">
+                        The cost estimator can’t read the sheet sizes. Each variant of the gang sheet product needs a
+                        length in its name, like “22.5 x 60”.
+                    </p>
+                </div>
+            </div>
+        );
+    }
 
     const result = estimate(rows, { width: mode.width, gap, sizes: mode.sizes });
 
