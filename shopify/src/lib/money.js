@@ -1,6 +1,7 @@
 /**
  * Money crosses the wire in cents, as Shopify stores it, and becomes a string
- * only at the edge — one place to make the rounding decision.
+ * only at the edge — one place to make the rounding decision. The currency
+ * code rides along ("$10.99 CAD"): a "$" alone reads the same in CAD and USD.
  */
 export function money(cents, currency = 'CAD') {
     const value = (Number(cents) || 0) / 100;
@@ -10,10 +11,10 @@ export function money(cents, currency = 'CAD') {
             style: 'currency',
             currency,
             currencyDisplay: 'narrowSymbol',
-        }).format(value);
+        }).format(value) + ` ${currency}`;
     } catch (error) {
         // An unknown currency code should not break a price.
-        return `$${value.toFixed(2)}`;
+        return `$${value.toFixed(2)} ${currency}`;
     }
 }
 

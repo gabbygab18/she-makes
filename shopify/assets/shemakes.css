@@ -5103,6 +5103,54 @@ a.sm-options__card:hover .sm-options__go { transform: translateX(3px); color: va
   .sm-guide__tips { font-size: 15px; }
 }
 
+/* The press settings as three numbered steps, stacked on a phone and in one
+   row from tablet up. */
+.sm-guide__tips--steps {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  list-style: none;
+  text-align: left;
+}
+.sm-guide__tips--steps li { display: flex; align-items: center; gap: 10px; }
+.sm-guide__tips-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sm-brand);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+@media screen and (min-width: 750px) {
+  .sm-guide__tips--steps { flex-direction: row; justify-content: center; gap: 24px; padding: 10px 22px; border-radius: var(--sm-radius-pill); }
+}
+
+/* The fact icons move: the platen comes down with heat under it, the timer's
+   hand ticks round, the peel photo lifts at one edge. */
+@media (prefers-reduced-motion: no-preference) {
+  .sm-guide__fact-icon svg rect:nth-child(5),
+  .sm-guide__fact-icon svg rect:nth-child(6) { animation: sm-press-down 2.4s ease-in-out infinite; }
+  .sm-guide__fact-icon svg rect:nth-child(n+7) { animation: sm-press-heat 2.4s ease-in-out infinite; }
+  .sm-guide__fact-icon svg rect:nth-child(8) { animation-delay: 0.2s; }
+  .sm-guide__fact-icon svg rect:nth-child(9) { animation-delay: 0.4s; }
+  .sm-guide__fact-icon svg path:last-child:not(:first-child) {
+    transform-box: view-box;
+    transform-origin: 12px 13.5px;
+    animation: sm-tick 4s steps(8) infinite;
+  }
+  .sm-guide__fact-photo { transform-origin: left center; animation: sm-peel 3s ease-in-out infinite; }
+}
+@keyframes sm-press-down { 0%, 100% { transform: translateY(0); } 40%, 60% { transform: translateY(1.8px); } }
+@keyframes sm-press-heat { 0%, 30% { opacity: 0; transform: translateY(1px); } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(-2px); } }
+@keyframes sm-tick { to { transform: rotate(360deg); } }
+@keyframes sm-peel { 0%, 100% { transform: none; } 50% { transform: perspective(400px) rotateY(-16deg) translateY(-2px); } }
+
 .sm-guide__block { margin-top: 56px; }
 .sm-guide__block > .sm-heading { margin: 0 0 20px; }
 
@@ -12348,21 +12396,19 @@ a.sm-perks__strip:focus-visible { opacity: 0.9; color: #fff; }
 .sm-product__info > .sm-product__app { margin-top: 0; }
 .sm-product__info > .sm-tabs { margin-top: 0; }
 
-/* A card's rating on one line however narrow the card: five stars, then
-   "1 review" — it was wrapping the count under a short row of stars. */
+/* A card's rating: five stars, then "160 reviews". On a narrow card the
+   count drops under the stars whole rather than being cut to "160 rev…". */
 .sm-card__rating {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 2px 5px;
   margin: 4px 0 2px;
-  white-space: nowrap;
-  overflow: hidden;
 }
 
 .sm-card__stars { flex: 0 0 auto; font-size: 13px; letter-spacing: 0.5px; color: var(--sm-star) !important; }
 .sm-card__stars-off { color: var(--sm-line); }
-.sm-card__reviews { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--sm-ink-muted); }
+.sm-card__reviews { flex: 0 0 auto; white-space: nowrap; font-size: 12px; color: var(--sm-ink-muted); }
 
 @media screen and (max-width: 749px) {
   .sm-card__stars { font-size: 12px; letter-spacing: 0; }
@@ -12558,52 +12604,72 @@ a.sm-perks__strip:focus-visible { opacity: 0.9; color: #fff; }
    steps on a card that rides up into the band. Picked tiles are drawn from
    `:has(:checked)` — the checkbox inside each label is the whole state. */
 .sm-quote { padding-bottom: 56px; }
-.sm-quote__hero { padding-block: 40px 88px; background: var(--sm-block-sand); }
-
-.sm-quote__hero-grid { display: grid; gap: 24px; align-items: center; }
+.sm-quote__hero { position: relative; overflow: hidden; padding-block: 32px 88px; background: var(--sm-block-sand); }
 
 @media screen and (min-width: 750px) {
   .sm-quote { padding-bottom: 96px; }
-  .sm-quote__hero { padding-block: 64px 120px; }
-  .sm-quote__hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
+  .sm-quote__hero { padding-block: 72px 120px; }
 }
+
+/* The homepage hero's pill, on the light band: white, a lipstick dot. */
+.sm-quote__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 7px 14px;
+  border: 1px solid var(--sm-line);
+  border-radius: var(--sm-radius-pill);
+  background: var(--sm-shell);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sm-brand);
+}
+
+.sm-quote__pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sm-signal); }
 
 .sm-quote__heading { margin: 0; }
 .sm-quote__lead { max-width: 34ch; margin-top: 14px; font-size: 17px; }
+.sm-quote__hero-cta { margin-top: 20px; }
+.sm-quote__hero-small { margin: 10px 0 0; font-size: 12.5px; color: var(--sm-ink-muted); }
 
-.sm-quote__trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--sm-ink);
-}
-
-.sm-quote__trust li { display: flex; align-items: center; gap: 8px; max-width: 150px; }
-.sm-quote__trust-icon svg { display: block; width: 22px; height: 22px; color: var(--sm-brand); }
-
+/* The photo sits behind the right of the text and fades into the band. */
+.sm-quote__hero-text { position: relative; z-index: 1; max-width: 64%; }
+.sm-quote__hero-media { position: absolute; inset: 0 0 0 42%; }
 .sm-quote__hero-media img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  border-radius: var(--sm-radius-card);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+
+@media screen and (max-width: 749px) {
+  .sm-quote__pill { padding: 6px 12px; font-size: 11.5px; }
+  .sm-quote__lead { font-size: 15px; }
+  .sm-quote__hero-cta { padding-inline: 18px; }
+  .sm-quote__hero-small { max-width: 26ch; }
 }
 
 @media screen and (min-width: 750px) {
-  .sm-quote__hero-media img { aspect-ratio: 4 / 5; }
+  .sm-quote__hero-text { max-width: 660px; }
+  .sm-quote__hero-media { left: 45%; }
+  .sm-quote__hero-media img { -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); }
 }
+
+/* The trust points borrow the homepage stats card (.sm-stats); the band
+   leaves room under the hero for the card to straddle its edge. */
+.sm-quote__stats .sm-stats__grid { margin-block: 0; list-style: none; }
+.sm-quote__stats p { margin: 0; }
+
 
 .sm-quote__card {
   position: relative;
   max-width: 880px;
-  margin: -64px auto 0;
+  margin: 28px auto 0;
   padding: 24px 16px 28px;
   border-radius: var(--sm-radius-card);
   background: var(--sm-shell);
@@ -12611,10 +12677,10 @@ a.sm-perks__strip:focus-visible { opacity: 0.9; color: #fff; }
 }
 
 @media screen and (min-width: 750px) {
-  .sm-quote__card { margin-top: -88px; padding: 40px 44px 44px; }
+  .sm-quote__card { margin-top: 48px; padding: 40px 44px 44px; }
 }
 
-.sm-quote__card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.sm-quote__card-head { display: grid; justify-items: center; gap: 4px; text-align: center; }
 .sm-quote__card-head .sm-heading { margin: 0; }
 .sm-quote__note { margin: 0; font-family: var(--sm-font-display); font-style: italic; font-size: 17px; color: var(--sm-brand); }
 
@@ -12701,16 +12767,78 @@ a.sm-perks__strip:focus-visible { opacity: 0.9; color: #fff; }
 .sm-quote .sm-field label em { font-style: normal; font-weight: 400; color: var(--sm-ink-muted); }
 .sm-quote .sm-field textarea { min-height: 52px; }
 
-.sm-quote__artwork {
+.sm-quote__artwork { display: grid; gap: 14px; }
+
+.sm-quote__drop {
+  position: relative;
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: 2px;
   padding: 20px 16px;
   border: 2px dashed var(--sm-line);
   border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
 }
 
-.sm-quote__artwork .sm-field { width: 100%; max-width: 420px; }
+.sm-quote__drop:hover, .sm-quote__drop:focus-within { border-color: var(--sm-brand); }
+.sm-quote__drop-icon svg { width: 30px; height: 30px; color: var(--sm-brand); }
+.sm-quote .sm-quote__drop strong { font-size: 16px; }
+.sm-quote .sm-quote__drop span, .sm-quote__drop small { font-weight: 400; color: var(--sm-ink-muted); }
+.sm-quote__drop small { margin-top: 6px; font-size: 12.5px; }
+.sm-quote__drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* How many of each: label, then − count +. */
+.sm-quote__qty { display: grid; gap: 8px; }
+.sm-quote__qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid var(--sm-line);
+  border-radius: 12px;
+}
+.sm-quote__qty-row[hidden] { display: none; }
+.sm-quote .sm-quote__qty-row label { font-weight: 600; }
+.sm-quote__stepper { display: flex; align-items: center; gap: 4px; }
+.sm-quote__stepper button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--sm-line);
+  border-radius: 50%;
+  background: var(--sm-shell);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--sm-ink);
+  cursor: pointer;
+}
+.sm-quote__stepper button:hover { border-color: var(--sm-brand); color: var(--sm-brand); }
+.sm-quote .sm-quote__stepper input { width: 64px; min-height: 40px; padding: 0 4px; text-align: center; -moz-appearance: textfield; }
+.sm-quote__stepper input::-webkit-inner-spin-button, .sm-quote__stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.sm-quote__qty-empty[hidden] { display: none; }
+.sm-quote__sizes { margin-top: 14px; }
+
+.sm-quote__sub { margin: 16px 0 8px; font-size: 14px; font-weight: 600; color: var(--sm-ink); }
+.sm-quote__tiles--delivery { grid-template-columns: 1fr; }
+.sm-quote__tiles--delivery .sm-quote__tile { flex-direction: row; gap: 10px; padding: 12px 14px; text-align: left; }
+.sm-quote__tiles--delivery .sm-quote__tile-label { font-weight: 400; }
+.sm-quote__tile-mark svg { display: block; width: 24px; height: 24px; color: var(--sm-ink); }
+
+@media screen and (min-width: 750px) {
+  .sm-quote__tiles--delivery { grid-template-columns: 1fr 1fr; }
+}
+
+/* Made for businesses, teams & events: three photos in a row. */
+.sm-quote__gallery { margin-top: 48px; text-align: center; }
+.sm-quote__gallery-heading { margin: 0 0 18px; }
+.sm-quote__gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sm-quote__gallery-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+
+@media screen and (min-width: 750px) {
+  .sm-quote__gallery { margin-top: 72px; }
+  .sm-quote__gallery-grid { gap: 16px; }
+}
 .sm-quote__form--rest { margin-top: 30px; }
 .sm-quote__upload-status { margin: 6px 0 0; font-size: 13px; color: var(--sm-ink-muted); }
 .sm-quote__upload-status:empty { display: none; }
@@ -12733,3 +12861,198 @@ a.sm-perks__strip:focus-visible { opacity: 0.9; color: #fff; }
 }
 
 .sm-quote__small { margin: -18px 0 0; text-align: center; font-size: 13px; color: var(--sm-ink-muted); }
+
+/* "Made for makers" on a phone: the four photo cards side by side in one row
+   that swipes, the next card peeking in, instead of four cards stacked down
+   the page. */
+@media screen and (max-width: 749px) {
+  .sm-promises__grid:has(.sm-promise--photo) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 12px;
+    margin-inline: calc(var(--sm-gutter) * -1);
+    padding: 0 var(--sm-gutter) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--sm-gutter);
+    scrollbar-width: none;
+  }
+  .sm-promises__grid:has(.sm-promise--photo)::-webkit-scrollbar { display: none; }
+  .sm-promises__grid:has(.sm-promise--photo) .sm-promise { scroll-snap-align: start; }
+}
+
+/* ── DTF cost estimator (sm-calculator) and UV DTF size chart (sm-size-chart) ── */
+.sm-calc__head { max-width: 640px; margin-bottom: 28px; }
+.sm-calc__intro { margin-top: 12px; }
+
+.sm-calc__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+@media screen and (min-width: 990px) {
+  .sm-calc__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; }
+}
+
+.sm-calc__card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--sm-line-soft);
+  border-radius: var(--sm-radius-card);
+  background: var(--sm-shell);
+  box-shadow: var(--sm-shadow-card);
+  margin-bottom: 20px;
+}
+.sm-calc__grid .sm-calc__card { margin-bottom: 0; }
+
+.sm-calc__modes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.sm-calc__rows { display: grid; gap: 16px; }
+.sm-calc__row { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--sm-line-soft); }
+.sm-calc__row-label { font-size: 11px; color: var(--sm-ink-muted); }
+.sm-calc__inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
+.sm-calc__inputs input { box-sizing: border-box; min-width: 0; }
+.sm-calc__inputs input[aria-invalid] { border-color: var(--sm-alert); }
+
+.sm-calc__remove {
+  width: 44px;
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sm-paper);
+  color: var(--sm-ink);
+  font-size: 22px;
+  cursor: pointer;
+}
+.sm-calc__error { font-size: 13px; color: var(--sm-alert); font-weight: 600; }
+
+.sm-calc__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.sm-calc__reset {
+  border: 0;
+  background: none;
+  color: var(--sm-ink-muted);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sm-calc__fine { font-size: 12.5px; color: var(--sm-ink-muted); }
+
+.sm-calc__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.sm-calc__stats div { padding: 14px; border-radius: 16px; background: var(--sm-paper); }
+.sm-calc__stats dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sm-ink-muted);
+}
+.sm-calc__stats dd { margin: 4px 0 0; font-size: clamp(18px, 4.6vw, 22px); font-weight: 700; color: var(--sm-ink); }
+.sm-calc__stats .sm-calc__price { color: var(--sm-brand); }
+
+.sm-calc__lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sm-calc__lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--sm-line-soft);
+  font-size: 14px;
+}
+
+.sm-calc__preview { display: flex; gap: 12px; overflow-x: auto; align-items: flex-start; padding-bottom: 4px; }
+.sm-calc__sheet { margin: 0; flex: 0 0 auto; text-align: center; }
+.sm-calc__sheet svg { display: block; width: 140px; max-height: 420px; height: auto; }
+.sm-calc__sheet figcaption { margin-top: 6px; font-size: 11px; color: var(--sm-ink-muted); }
+.sm-calc__sheet-bg { fill: var(--sm-paper); stroke: var(--sm-line); stroke-width: 0.15; }
+.sm-calc__piece { stroke: var(--sm-shell); stroke-width: 0.08; }
+.sm-calc__piece--0 { fill: var(--sm-brand); }
+.sm-calc__piece--1 { fill: var(--sm-signal); }
+.sm-calc__piece--2 { fill: var(--sm-star); }
+.sm-calc__piece--3 { fill: var(--sm-ink-muted); }
+.sm-calc__empty { font-size: 14px; color: var(--sm-ink-muted); }
+
+.sm-sizes-chart__group { margin: 36px 0 16px; font-family: var(--sm-font-display); font-size: 26px; color: var(--sm-ink); }
+.sm-sizes-chart__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.sm-sizes-chart__grid .sm-sizes-chart__group { grid-column: 1 / -1; margin-bottom: 0; }
+.sm-sizes-chart__grid .sm-sizes-chart__group:first-child { margin-top: 0; }
+.sm-sizes-chart__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--sm-line-soft);
+  border-radius: var(--sm-radius-card);
+  background: var(--sm-shell);
+  box-shadow: var(--sm-shadow-card);
+}
+.sm-sizes-chart__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: var(--sm-paper);
+  overflow: hidden;
+}
+.sm-sizes-chart__media img { width: 100%; height: 100%; object-fit: cover; }
+.sm-sizes-chart__decal {
+  display: block;
+  max-height: 80%;
+  min-width: 14px;
+  border: 2px dashed var(--sm-brand);
+  border-radius: 6px;
+  background: var(--sm-blush);
+}
+.sm-sizes-chart__decal.is-round { border-radius: 50%; }
+.sm-sizes-chart__name { font-size: 17px; font-weight: 700; color: var(--sm-ink); }
+.sm-sizes-chart__size { font-size: 14px; font-weight: 700; color: var(--sm-brand); }
+.sm-sizes-chart__body,
+.sm-sizes-chart__popular { font-size: 14px; color: var(--sm-ink-body); }
+.sm-sizes-chart__note { margin: 20px 0; }
+
+/* Artwork quality check, one per design row in the estimator */
+.sm-calc__upload {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--sm-line);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.sm-calc__upload:hover,
+.sm-calc__upload:focus-within { border-color: var(--sm-brand); background: var(--sm-paper); }
+.sm-calc__upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sm-calc__upload span { font-size: 14px; font-weight: 700; color: var(--sm-brand); }
+.sm-calc__upload small { font-size: 12px; color: var(--sm-ink-muted); }
+
+.sm-calc__art { display: flex; gap: 14px; align-items: flex-start; }
+.sm-calc__thumb {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 12px;
+  /* A checkerboard, so a transparent background reads as transparent. */
+  background: repeating-conic-gradient(var(--sm-paper) 0 25%, var(--sm-shell) 0 50%) 0 0 / 12px 12px;
+  border: 1px solid var(--sm-line-soft);
+}
+.sm-calc__art-body { display: grid; gap: 6px; min-width: 0; }
+.sm-calc__art-name { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.sm-calc__art-name .sm-mono { font-weight: 400; color: var(--sm-ink-muted); }
+.sm-calc__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sm-calc__notes li { position: relative; padding-left: 18px; font-size: 13px; color: var(--sm-ink-body); }
+.sm-calc__notes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.sm-calc__notes .is-good::before { background: #2f8f5b; }
+.sm-calc__notes .is-warn::before { background: var(--sm-star); }
+.sm-calc__notes .is-bad::before { background: var(--sm-alert); }
+.sm-calc__art .sm-calc__reset { justify-self: start; font-size: 13px; padding: 0; }

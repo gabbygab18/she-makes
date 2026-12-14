@@ -300,7 +300,7 @@ export default function ProductCard({ product, currency }) {
                 )}
 
                 <p className={`sm-card__price${product.compareAt > product.price ? ' sm-card__price--sale' : ''}`}>
-                    {money(product.price, currency)}
+                    {product.priceVaries && 'From '}{money(product.price, currency)}
                     {product.compareAt > product.price && (
                         <span className="sm-card__compare">{money(product.compareAt, currency)}</span>
                     )}

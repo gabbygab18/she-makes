@@ -62,10 +62,19 @@
     {%- endif -%}
 
     {%- if section.settings.tips != blank -%}
+      {%- assign tips = section.settings.tips | split: '•' -%}
+      {%- if tips.size > 1 -%}
+        <ol class="sm-guide__tips sm-guide__tips--steps" role="list">
+          {%- for tip in tips -%}
+            <li><span class="sm-guide__tips-num" aria-hidden="true">{{ forloop.index }}</span>{{ tip | strip }}</li>
+          {%- endfor -%}
+        </ol>
+      {%- else -%}
       <p class="sm-guide__tips">
         <span class="sm-guide__tips-icon" aria-hidden="true">{% render 'sm-icon', name: 'press' %}</span>
         {{ section.settings.tips }}
       </p>
+      {%- endif -%}
     {%- endif -%}
 
     {%- assign jump_steps = section.blocks | where: 'type', 'step' -%}
@@ -224,7 +233,7 @@
       "default": "Never pressed a DTF transfer before? This is everything you need, in the order you need it — the settings, what your file has to be, and what to do when it does not come out right."
     },
     { "type": "image_picker", "id": "hero_image", "label": "Press photo", "info": "A press from the shop floor ships with the theme; this replaces it." },
-    { "type": "text", "id": "tips", "label": "Line under the settings", "default": "Firm pressure • Pre-press 5s • Final press 5s" },
+    { "type": "text", "id": "tips", "label": "Line under the settings", "default": "Pre-press for 5 seconds • Press DTF for 10 seconds • Final press for 10 seconds", "info": "Split with • to show numbered steps." },
     { "type": "text", "id": "jump_label", "label": "Button to the steps", "default": "Full step-by-step pressing guide" },
     { "type": "text", "id": "steps_heading", "label": "Steps heading", "default": "How to press it" },
     { "type": "text", "id": "rules_heading", "label": "File rules heading", "default": "What your file has to be" },
@@ -255,7 +264,7 @@
           "options": [
             { "value": "none", "label": "None" },
             { "value": "press", "label": "Heat press" },
-            { "value": "time", "label": "Timer" },
+            { "value": "timer", "label": "Timer" },
             { "value": "flame", "label": "Flame" },
             { "value": "tumbler", "label": "Peel" }
           ],

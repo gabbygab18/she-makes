@@ -12,21 +12,24 @@
           "type": "trust",
           "settings": {
             "icon": "leaf",
-            "text": "Locally printed in Canada"
+            "text": "Printed in Ontario",
+            "note": "London & St. Thomas, Ontario"
           }
         },
         "t2": {
           "type": "trust",
           "settings": {
-            "icon": "flame",
-            "text": "Quote within 1 business day"
+            "icon": "bi-clock",
+            "text": "Fast quote",
+            "note": "Reply within 1 business day"
           }
         },
         "t3": {
           "type": "trust",
           "settings": {
-            "icon": "group",
-            "text": "Trusted by 3,000+ makers"
+            "icon": "bi-badge-check",
+            "text": "Quality you can trust",
+            "note": "Trusted by 3,000+ makers"
           }
         },
         "a1": {
@@ -71,7 +74,7 @@
           "settings": {
             "label": "Other",
             "image_asset": "",
-            "product": "chick-blue-hat-bunny-purple-bow"
+            "icon": "bi-shirt"
           }
         },
         "l1": {
@@ -101,6 +104,27 @@
             "label": "Other",
             "mark": "other"
           }
+        },
+        "g1": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "sm-quote-hat.webp",
+            "alt": "Fizzies Dirty Soda Bar trucker hat printed by SHEmakes"
+          }
+        },
+        "g2": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "sm-quote-crew.webp",
+            "alt": "Blue crewneck printed by SHEmakes"
+          }
+        },
+        "g3": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "sm-quote-tote.webp",
+            "alt": "Smiley tote bag printed by SHEmakes"
+          }
         }
       },
       "block_order": [
@@ -116,17 +140,22 @@
         "l1",
         "l2",
         "l3",
-        "l4"
+        "l4",
+        "g1",
+        "g2",
+        "g3"
       ],
       "settings": {
-        "heading": "Custom apparel. *Made easy.*",
-        "body": "Tell us what you need, share your design and get a quote within 1 business day.",
-        "form_heading": "Get your custom quote",
+        "heading": "Custom printed apparel, made *easy.*",
+        "body": "T-shirts, hoodies, hats & more. We print your design so you can focus on your business.",
+        "form_heading": "Tell us about your order",
         "form_note": "It's quick and easy!",
         "cta": "Get my free quote",
         "small_print": "No payment required • Reply within 1 business day",
         "cloudinary_cloud": "xwc8dnq4",
-        "cloudinary_preset": "shemakes_quotes"
+        "cloudinary_preset": "shemakes_quotes",
+        "pill": "Custom apparel printing",
+        "gallery_heading": "Made for *businesses*, teams & events"
       }
     }
   },

@@ -87,9 +87,9 @@
               <div class="sm-card__body">
                 <h3 class="sm-card__title">{{ product.title }}</h3>
                 <p class="sm-card__price">
-                  {{ product.price | money }}
+                  {% if product.price_varies %}From {% endif %}{{ product.price | money_with_currency }}
                   {%- if product.compare_at_price > product.price -%}
-                    <span class="sm-card__compare">{{ product.compare_at_price | money }}</span>
+                    <span class="sm-card__compare">{{ product.compare_at_price | money_with_currency }}</span>
                   {%- endif -%}
                 </p>
 

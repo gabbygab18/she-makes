@@ -640,7 +640,7 @@
             </div>
             <div class="sm-card__body">
               <h3 class="sm-card__title">{{ product.title }}</h3>
-              <p class="sm-card__price">{{ product.price | money }}</p>
+              <p class="sm-card__price">{% if product.price_varies %}From {% endif %}{{ product.price | money_with_currency }}</p>
             </div>
           </a>
         {%- endfor -%}

@@ -20,28 +20,27 @@
   assign apparel = section.blocks | where: 'type', 'apparel'
   assign places = section.blocks | where: 'type', 'location'
   assign trust = section.blocks | where: 'type', 'trust'
+  assign gallery = section.blocks | where: 'type', 'photo'
   assign step = 0
 -%}
 
 <div class="sm-quote">
   <div class="sm-quote__hero">
-    <div class="sm-container sm-quote__hero-grid">
+    <div class="sm-container">
       <div class="sm-quote__hero-text">
+        {%- if section.settings.pill != blank -%}
+          <span class="sm-quote__pill">{{ section.settings.pill }}</span>
+        {%- endif -%}
+
         {% render 'sm-heading', text: section.settings.heading, tag: 'h1', class: 'sm-heading sm-heading--lg sm-quote__heading' %}
 
         {%- if section.settings.body != blank -%}
           <p class="sm-body sm-quote__lead">{{ section.settings.body }}</p>
         {%- endif -%}
 
-        {%- if trust.size > 0 -%}
-          <ul class="sm-quote__trust" role="list">
-            {%- for block in trust -%}
-              <li {{ block.shopify_attributes }}>
-                <span class="sm-quote__trust-icon" aria-hidden="true">{% render 'sm-icon', name: block.settings.icon %}</span>
-                {{ block.settings.text }}
-              </li>
-            {%- endfor -%}
-          </ul>
+        <a href="#sm-quote" class="sm-button sm-button--primary sm-quote__hero-cta">{{ section.settings.cta }} <span aria-hidden="true">&rarr;</span></a>
+        {%- if section.settings.small_print != blank -%}
+          <p class="sm-quote__hero-small">{{ section.settings.small_print }}</p>
         {%- endif -%}
       </div>
 
@@ -54,6 +53,27 @@
       </div>
     </div>
   </div>
+
+  {%- comment -%} The homepage's stats card, straddling the hero's bottom edge. {%- endcomment -%}
+  {%- if trust.size > 0 -%}
+    <div class="sm-stats sm-quote__stats">
+      <div class="sm-container">
+        <ul class="sm-stats__grid" role="list">
+          {%- for block in trust -%}
+            <li class="sm-stats__cell" {{ block.shopify_attributes }}>
+              <span class="sm-stats__icon" aria-hidden="true">{% render 'sm-icon', name: block.settings.icon %}</span>
+              <div class="sm-stats__text">
+                <p class="sm-stats__label">{{ block.settings.text }}</p>
+                {%- if block.settings.note != blank -%}
+                  <p class="sm-stats__note">{{ block.settings.note }}</p>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
 
   <div class="sm-container">
     <div class="sm-quote__card" id="sm-quote">
@@ -108,7 +128,7 @@
                   endif
                 -%}
                 <label class="sm-quote__tile" {{ block.shopify_attributes }}>
-                  <input class="visually-hidden" type="checkbox" name="contact[Apparel: {{ block.settings.label | remove: '[' | remove: ']' | escape }}]" value="Yes">
+                  <input class="visually-hidden" type="checkbox" id="sm-quote-a{{ forloop.index }}" name="contact[Apparel:{{ block.settings.label | remove: '[' | remove: ']' | escape }}]" value="Yes">
                   {%- if pic != blank -%}
                     <img class="sm-quote__tile-photo" src="{{ pic }}" alt="" loading="lazy" width="300" height="300">
                   {%- else -%}
@@ -130,11 +150,28 @@
             </span>
           </legend>
 
-          <div class="sm-quote__row">
-            <div class="sm-field">
-              <label for="sm-quote-qty">Total quantity <span aria-hidden="true">*</span></label>
-              <input id="sm-quote-qty" type="number" min="1" inputmode="numeric" name="contact[Total quantity]" placeholder="e.g. 25" required>
-            </div>
+          {%- comment -%} A row per item; the script shows only the ticked ones. {%- endcomment -%}
+          <div class="sm-quote__qty">
+            {%- for block in apparel -%}
+              {%- assign label = block.settings.label | remove: '[' | remove: ']' | escape -%}
+              <div class="sm-quote__qty-row" data-for="sm-quote-a{{ forloop.index }}">
+                <label for="sm-quote-q{{ forloop.index }}">{{ block.settings.label }}</label>
+                <span class="sm-quote__stepper">
+                  <button type="button" data-step="-1" aria-label="Fewer {{ label }}">&minus;</button>
+                  <input id="sm-quote-q{{ forloop.index }}" type="number" min="1" inputmode="numeric" name="contact[Quantity: {{ label }}]" placeholder="0">
+                  <button type="button" data-step="1" aria-label="More {{ label }}">+</button>
+                </span>
+              </div>
+            {%- else -%}
+              <div class="sm-field">
+                <label for="sm-quote-qty">Total quantity <span aria-hidden="true">*</span></label>
+                <input id="sm-quote-qty" type="number" min="1" inputmode="numeric" name="contact[Total quantity]" placeholder="e.g. 25" required>
+              </div>
+            {%- endfor -%}
+            <p class="sm-quote__hint sm-quote__qty-empty" hidden>Tick what we're printing above, then add how many.</p>
+          </div>
+
+          <div class="sm-quote__row sm-quote__sizes">
             <div class="sm-field">
               <label for="sm-quote-sizes">Size breakdown <em>(optional)</em></label>
               <textarea id="sm-quote-sizes" name="contact[Size breakdown]" rows="2" placeholder="e.g. S: 5, M: 10, L: 8, XL: 2"></textarea>
@@ -200,9 +237,15 @@
 
           <div class="sm-quote__artwork">
             {%- if upload_on -%}
+              {%- comment -%} The file input covers the box, so a drop lands on it natively. {%- endcomment -%}
               <div class="sm-field">
-                <label for="sm-quote-file">Upload your design <em>(up to 10 MB each)</em></label>
-                <input id="sm-quote-file" type="file" multiple accept=".png,.jpg,.jpeg,.pdf,.ai,.eps,.svg">
+                <label class="sm-quote__drop">
+                  <span class="sm-quote__drop-icon" aria-hidden="true">{% render 'sm-icon', name: 'bi-cloud-upload' %}</span>
+                  <strong>Drag and drop your file here</strong>
+                  <span>or click to browse</span>
+                  <small>PNG, JPG, PDF, AI, EPS or SVG · up to 10 MB each</small>
+                  <input id="sm-quote-file" type="file" multiple accept=".png,.jpg,.jpeg,.pdf,.ai,.eps,.svg">
+                </label>
                 <p class="sm-quote__upload-status" id="sm-quote-file-status" role="status" aria-live="polite"></p>
                 <input type="hidden" id="sm-quote-file-urls" form="sm-quote-form" name="contact[Artwork files]">
               </div>
@@ -211,6 +254,35 @@
               <label for="sm-quote-link">Or paste a link to your design <em>(optional)</em></label>
               <input id="sm-quote-link" form="sm-quote-form" type="url" name="contact[Artwork link]" placeholder="Google Drive, Dropbox, Canva…">
             </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="sm-quote__step">
+          <legend class="sm-quote__legend">
+            {%- assign step = step | plus: 1 -%}<span class="sm-quote__num" aria-hidden="true">{{ step }}</span>
+            <span>
+              <span class="sm-quote__title">{{ section.settings.when_title }}</span>
+              <span class="sm-quote__hint">{{ section.settings.when_hint }}</span>
+            </span>
+          </legend>
+
+          <div class="sm-field">
+            <label for="sm-quote-date">Needed by <em>(optional)</em></label>
+            <input id="sm-quote-date" form="sm-quote-form" type="date" name="contact[Needed by]" min="{{ 'now' | date: '%Y-%m-%d' }}">
+          </div>
+
+          <p class="sm-quote__sub" id="sm-quote-delivery">Delivery method</p>
+          <div class="sm-quote__tiles sm-quote__tiles--delivery" role="radiogroup" aria-labelledby="sm-quote-delivery">
+            <label class="sm-quote__tile">
+              <input class="visually-hidden" form="sm-quote-form" type="radio" name="contact[Delivery]" value="Pickup ({{ section.settings.pickup | escape }})" checked>
+              <span class="sm-quote__tile-mark" aria-hidden="true">{% render 'sm-icon', name: 'bi-store' %}</span>
+              <span class="sm-quote__tile-label"><strong>Pickup</strong> ({{ section.settings.pickup }})</span>
+            </label>
+            <label class="sm-quote__tile">
+              <input class="visually-hidden" form="sm-quote-form" type="radio" name="contact[Delivery]" value="Shipping ({{ section.settings.shipping | escape }})">
+              <span class="sm-quote__tile-mark" aria-hidden="true">{% render 'sm-icon', name: 'bi-truck' %}</span>
+              <span class="sm-quote__tile-label"><strong>Shipping</strong> ({{ section.settings.shipping }})</span>
+            </label>
           </div>
         </fieldset>
 
@@ -302,9 +374,55 @@
           })();
         </script>
       {%- endif -%}
+      <script>
+        // "How many of each?": a row per ticked item; unticked rows are off so they neither send nor block.
+        (() => {
+          const form = document.getElementById('sm-quote-form');
+          const rows = form?.querySelectorAll('.sm-quote__qty-row') ?? [];
+          if (!rows.length) return;
+          const empty = form.querySelector('.sm-quote__qty-empty');
+          const sync = () => {
+            let shown = 0;
+            rows.forEach((row) => {
+              const on = document.getElementById(row.dataset.for).checked;
+              const input = row.querySelector('input');
+              row.hidden = !on;
+              input.disabled = !on;
+              input.required = on;
+              shown += on;
+            });
+            empty.hidden = shown > 0;
+          };
+          form.addEventListener('change', sync);
+          form.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-step]');
+            if (!button) return;
+            const input = button.parentElement.querySelector('input');
+            button.dataset.step > 0 ? input.stepUp() : input.stepDown();
+          });
+          sync();
+        })();
+      </script>
       {%- endunless -%}
     </div>
   </div>
+
+  {%- if gallery.size > 0 -%}
+    <div class="sm-container sm-quote__gallery">
+      {% render 'sm-heading', text: section.settings.gallery_heading, tag: 'h2', class: 'sm-heading sm-heading--md sm-quote__gallery-heading' %}
+      <ul class="sm-quote__gallery-grid" role="list">
+        {%- for block in gallery -%}
+          <li {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.image.alt | escape }}" width="600" height="600" loading="lazy">
+            {%- elsif block.settings.image_asset != blank -%}
+              <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.alt | escape }}" width="600" height="600" loading="lazy">
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
 </div>
 
 {% schema %}
@@ -313,7 +431,8 @@
   "tag": "section",
   "class": "sm-quote-section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Custom apparel. *Made easy.*" },
+    { "type": "text", "id": "pill", "label": "Label above the heading", "default": "Custom apparel printing" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Custom printed apparel, made *easy.*" },
     { "type": "textarea", "id": "body", "label": "Intro", "default": "Tell us what you need, share your design and get a quote within 1 business day." },
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "A stack of shop-printed shirts ships with the theme; this replaces it." },
     { "type": "header", "content": "Form" },
@@ -321,8 +440,8 @@
     { "type": "text", "id": "form_note", "label": "Note beside it", "default": "It's quick and easy!" },
     { "type": "text", "id": "step1_title", "label": "Step 1", "default": "What are we printing?" },
     { "type": "text", "id": "step1_hint", "label": "Step 1 hint", "default": "Select all that apply." },
-    { "type": "text", "id": "step2_title", "label": "Step 2", "default": "How many?" },
-    { "type": "text", "id": "step2_hint", "label": "Step 2 hint", "default": "Enter your total quantity. You can add a size breakdown (optional)." },
+    { "type": "text", "id": "step2_title", "label": "Step 2", "default": "How many of each?" },
+    { "type": "text", "id": "step2_hint", "label": "Step 2 hint", "default": "Use − and + for each item. A size breakdown is optional." },
     { "type": "text", "id": "step3_title", "label": "Step 3", "default": "Where should we print?" },
     { "type": "text", "id": "step3_hint", "label": "Step 3 hint", "default": "Select all that apply." },
     { "type": "text", "id": "step4_title", "label": "Step 4", "default": "Your artwork" },
@@ -340,10 +459,15 @@
       "label": "Cloudinary upload preset",
       "info": "An unsigned upload preset (Settings → Upload → Upload presets). Limit it to png, jpg, pdf, ai, eps, svg."
     },
+    { "type": "text", "id": "when_title", "label": "Date and delivery step", "default": "When do you need it?" },
+    { "type": "text", "id": "when_hint", "label": "Date and delivery hint", "default": "Pick a date and how you'd like to get your order." },
+    { "type": "text", "id": "pickup", "label": "Pickup places", "default": "London or St. Thomas" },
+    { "type": "text", "id": "shipping", "label": "Shipping to", "default": "Canada & USA" },
     { "type": "text", "id": "step5_title", "label": "Step 5", "default": "Your details" },
     { "type": "text", "id": "step5_hint", "label": "Step 5 hint", "default": "So we can send you your quote." },
     { "type": "text", "id": "cta", "label": "Button", "default": "Get my free quote" },
     { "type": "text", "id": "small_print", "label": "Under the button", "default": "No payment required • Reply within 1 business day" },
+    { "type": "text", "id": "gallery_heading", "label": "Photo row heading", "default": "Made for *businesses*, teams & events" },
     { "type": "text", "id": "success", "label": "Sent message", "default": "Thanks — your request is with us. Watch your inbox: your quote comes back within 1 business day." }
   ],
   "blocks": [
@@ -359,13 +483,16 @@
             { "value": "leaf", "label": "Maple leaf" },
             { "value": "flame", "label": "Flame" },
             { "value": "time", "label": "Clock" },
+            { "value": "bi-clock", "label": "Clock (filled)" },
+            { "value": "bi-badge-check", "label": "Badge (filled)" },
             { "value": "group", "label": "People" },
             { "value": "truck", "label": "Truck" },
             { "value": "heart", "label": "Heart" }
           ],
           "default": "leaf"
         },
-        { "type": "text", "id": "text", "label": "Text", "default": "Locally printed in Canada" }
+        { "type": "text", "id": "text", "label": "Text", "default": "Locally printed in Canada" },
+        { "type": "text", "id": "note", "label": "Small print under it" }
       ]
     },
     {
@@ -382,7 +509,8 @@
           "label": "Icon when there is no photo",
           "options": [
             { "value": "shirt", "label": "Shirt" },
-            { "value": "cap", "label": "Cap" }
+            { "value": "cap", "label": "Cap" },
+            { "value": "bi-shirt", "label": "Shirt (filled)" }
           ],
           "default": "shirt"
         }
@@ -405,6 +533,15 @@
           ],
           "default": "front"
         }
+      ]
+    },
+    {
+      "type": "photo",
+      "name": "Photo row picture",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "image_asset", "label": "Photo (theme file)", "info": "Used when no photo is picked above." },
+        { "type": "text", "id": "alt", "label": "Describe the theme-file photo" }
       ]
     }
   ],

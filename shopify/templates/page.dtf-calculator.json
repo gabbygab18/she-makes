@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "sm-calculator",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,285 @@
+{
+  "sections": {
+    "main": {
+      "type": "sm-size-chart",
+      "blocks": {
+        "g1": {
+          "type": "group",
+          "settings": {
+            "title": "Cups and bottles"
+          }
+        },
+        "i1_1": {
+          "type": "item",
+          "settings": {
+            "name": "16 oz glass can cup",
+            "width": "9.33",
+            "height": "4.5",
+            "round": false,
+            "body": "Full wrap for a can-shaped iced coffee glass.",
+            "popular": "Iced coffee cups, teacher gifts"
+          }
+        },
+        "i1_2": {
+          "type": "item",
+          "settings": {
+            "name": "20 oz skinny tumbler",
+            "width": "9.33",
+            "height": "5",
+            "round": false,
+            "body": "Full wrap for a straight skinny tumbler.",
+            "popular": "Tumblers, bridal party gifts"
+          }
+        },
+        "i1_3": {
+          "type": "item",
+          "settings": {
+            "name": "20 oz water bottle",
+            "width": "8.75",
+            "height": "5",
+            "round": false,
+            "body": "Full wrap for an insulated bottle about 2.83″ wide.",
+            "popular": "Sports teams, gym bottles"
+          }
+        },
+        "i1_4": {
+          "type": "item",
+          "settings": {
+            "name": "30 oz straight tumbler",
+            "width": "9.5",
+            "height": "5",
+            "round": false,
+            "body": "Full wrap for a 30 oz straight tumbler.",
+            "popular": ""
+          }
+        },
+        "i1_5": {
+          "type": "item",
+          "settings": {
+            "name": "40 oz tumbler",
+            "width": "9.5",
+            "height": "6",
+            "round": false,
+            "body": "Wrap for a 40 oz handled tumbler.",
+            "popular": ""
+          }
+        },
+        "i1_6": {
+          "type": "item",
+          "settings": {
+            "name": "11 oz coffee mug, front",
+            "width": "2",
+            "height": "3",
+            "round": false,
+            "body": "One design on the front of the mug.",
+            "popular": "Logos, names, small quotes"
+          }
+        },
+        "i1_7": {
+          "type": "item",
+          "settings": {
+            "name": "11 oz coffee mug, full wrap",
+            "width": "8",
+            "height": "3.5",
+            "round": false,
+            "body": "Wraps around the mug, handle to handle.",
+            "popular": ""
+          }
+        },
+        "i1_8": {
+          "type": "item",
+          "settings": {
+            "name": "15 oz coffee mug, full wrap",
+            "width": "8",
+            "height": "4",
+            "round": false,
+            "body": "Wraps around the mug, handle to handle.",
+            "popular": ""
+          }
+        },
+        "i1_9": {
+          "type": "item",
+          "settings": {
+            "name": "Pint glass or shaker",
+            "width": "6",
+            "height": "3.5",
+            "round": false,
+            "body": "One design on the side.",
+            "popular": ""
+          }
+        },
+        "i1_10": {
+          "type": "item",
+          "settings": {
+            "name": "Slim water bottle",
+            "width": "5",
+            "height": "3",
+            "round": false,
+            "body": "One design on the side.",
+            "popular": ""
+          }
+        },
+        "g2": {
+          "type": "group",
+          "settings": {
+            "title": "Little gifts and add-ons"
+          }
+        },
+        "i2_1": {
+          "type": "item",
+          "settings": {
+            "name": "Bookmark",
+            "width": "5",
+            "height": "1.5",
+            "round": false,
+            "body": "Fits a 5.5″ × 2″ acrylic bookmark.",
+            "popular": "Book clubs, teacher gifts"
+          }
+        },
+        "i2_2": {
+          "type": "item",
+          "settings": {
+            "name": "Motel keychain",
+            "width": "2.5",
+            "height": "1.25",
+            "round": false,
+            "body": "Fits a 3.6″ × 1.8″ retro key tag.",
+            "popular": "Small business merch"
+          }
+        },
+        "i2_3": {
+          "type": "item",
+          "settings": {
+            "name": "Round keychain",
+            "width": "1.75",
+            "height": "1.75",
+            "round": true,
+            "body": "Fits a 2″ acrylic disc.",
+            "popular": "Party favours"
+          }
+        },
+        "i2_4": {
+          "type": "item",
+          "settings": {
+            "name": "Ornament",
+            "width": "2.75",
+            "height": "2.75",
+            "round": true,
+            "body": "Fits a 3″ acrylic disc.",
+            "popular": "Christmas, keepsakes"
+          }
+        },
+        "i2_5": {
+          "type": "item",
+          "settings": {
+            "name": "Candle jar",
+            "width": "3",
+            "height": "2",
+            "round": false,
+            "body": "Front label for an 8 oz glass jar.",
+            "popular": "Candle makers"
+          }
+        },
+        "i2_6": {
+          "type": "item",
+          "settings": {
+            "name": "Notebook or journal",
+            "width": "4",
+            "height": "4",
+            "round": false,
+            "body": "One design on a smooth, hard cover.",
+            "popular": ""
+          }
+        },
+        "g3": {
+          "type": "group",
+          "settings": {
+            "title": "Everyday stickers"
+          }
+        },
+        "i3_1": {
+          "type": "item",
+          "settings": {
+            "name": "Laptop",
+            "width": "6",
+            "height": "3",
+            "round": false,
+            "body": "Centred or off to one side of the lid.",
+            "popular": ""
+          }
+        },
+        "i3_2": {
+          "type": "item",
+          "settings": {
+            "name": "Phone case",
+            "width": "2",
+            "height": "2",
+            "round": false,
+            "body": "On the back of a smooth, hard case.",
+            "popular": ""
+          }
+        },
+        "i3_3": {
+          "type": "item",
+          "settings": {
+            "name": "Car window",
+            "width": "4",
+            "height": "4",
+            "round": false,
+            "body": "On clean, smooth glass.",
+            "popular": ""
+          }
+        },
+        "i3_4": {
+          "type": "item",
+          "settings": {
+            "name": "Flat decal, small",
+            "width": "3",
+            "height": "3",
+            "round": false,
+            "body": "Any smooth, hard surface.",
+            "popular": ""
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "i1_1",
+        "i1_2",
+        "i1_3",
+        "i1_4",
+        "i1_5",
+        "i1_6",
+        "i1_7",
+        "i1_8",
+        "i1_9",
+        "i1_10",
+        "g2",
+        "i2_1",
+        "i2_2",
+        "i2_3",
+        "i2_4",
+        "i2_5",
+        "i2_6",
+        "g3",
+        "i3_1",
+        "i3_2",
+        "i3_3",
+        "i3_4"
+      ],
+      "settings": {
+        "eyebrow": "Help",
+        "heading": "UV DTF *size chart*",
+        "body": "Recommended decal sizes for tumblers, mugs, cups and more. Sizes are width × height in inches.",
+        "show_table": true,
+        "table_heading": "Quick reference",
+        "note": "Blanks vary from brand to brand, so measure yours before you order. We don't sell these blanks.",
+        "cta_label": "Order custom UV DTF",
+        "cta_url": "/collections/custom-uv-dtf"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

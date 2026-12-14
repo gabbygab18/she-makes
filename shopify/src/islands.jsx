@@ -40,6 +40,7 @@ import SearchBox from '@/components/SearchBox';
 import ProductGallery from '@/components/ProductGallery';
 import CollectionList from '@/components/CollectionList';
 import FitPreview from '@/components/FitPreview';
+import GangCalculator from '@/components/GangCalculator';
 
 const ISLANDS = {
     hero: Hero,
@@ -63,6 +64,7 @@ const ISLANDS = {
     'product-gallery': ProductGallery,
     'collection-list': CollectionList,
     fit: FitPreview,
+    'gang-calculator': GangCalculator,
 };
 
 /**

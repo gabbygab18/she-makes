@@ -69,4 +69,4 @@
     endif
   endfor
 -%}
-{"id":{{ product.id }},"title":{{ t }},"url":{{ u }},"image":{{ img }},"price":{{ product.price }},"compareAt":{{ compare }},"available":{{ product.available }},"inventory":{{ product.selected_or_first_available_variant.inventory_quantity | default: 0 }},"type":{{ ty }},"tags":{{ tg }},"variantId":{{ variant_id }},"variantCount":{{ variant_count }},"isNew":{{ is_new }},"rating":{{ rating }},"reviewCount":{{ rating_count }},"variants":[{{ variant_rows }}]}
+{"id":{{ product.id }},"title":{{ t }},"url":{{ u }},"image":{{ img }},"price":{{ product.price }},"priceVaries":{{ product.price_varies }},"compareAt":{{ compare }},"available":{{ product.available }},"inventory":{{ product.selected_or_first_available_variant.inventory_quantity | default: 0 }},"type":{{ ty }},"tags":{{ tg }},"variantId":{{ variant_id }},"variantCount":{{ variant_count }},"isNew":{{ is_new }},"rating":{{ rating }},"reviewCount":{{ rating_count }},"variants":[{{ variant_rows }}]}

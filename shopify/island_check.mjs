@@ -303,6 +303,29 @@ const FIXTURES = [
         expect: 'shipping',
     },
     {
+        name: 'gang-calculator',
+        props: {
+            eyebrow: 'Help',
+            heading: 'DTF *cost estimator*',
+            body: 'Enter each design.',
+            note: '',
+            currency: 'CAD',
+            gap: 0.25,
+            modes: [
+                {
+                    label: 'DTF',
+                    width: 22.5,
+                    url: '/products/gang-sheet',
+                    variants: [
+                        { title: '22.5 x 12', price: 800, available: true },
+                        { title: '22.5 x 60', price: 3000, available: true },
+                    ],
+                },
+            ],
+        },
+        expect: 'up to 60″ long per sheet',
+    },
+    {
         name: 'fit',
         props: {
             eyebrow: 'Before you order',

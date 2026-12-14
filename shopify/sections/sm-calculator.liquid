@@ -1,0 +1,150 @@
+{% comment %}
+  SHEmakes — DTF cost estimator.
+
+  Sheet lengths and prices come from the gang sheet products picked below, one
+  variant per length ("22.5 x 60"), so the estimate follows the real prices.
+  The maths is src/lib/gangsheet.js; the island is GangCalculator.
+
+  Fallback with no JavaScript: the same products as a plain price list.
+{% endcomment %}
+
+{%- liquid
+  assign modes = ''
+  assign keys = 'dtf,uv' | split: ','
+
+  for key in keys
+    assign product_id = key | append: '_product'
+    assign product = section.settings[product_id]
+    if product == blank
+      continue
+    endif
+
+    assign variants = ''
+    for variant in product.variants
+      assign title = variant.title | json
+      assign row = '{"title":' | append: title | append: ',"price":' | append: variant.price | append: ',"available":' | append: variant.available | append: '}'
+      if variants == ''
+        assign variants = row
+      else
+        assign variants = variants | append: ',' | append: row
+      endif
+    endfor
+
+    assign label_id = key | append: '_label'
+    assign width_id = key | append: '_width'
+    assign url_id = key | append: '_url'
+    assign label = section.settings[label_id] | json
+    assign width = section.settings[width_id] | default: 0
+    assign url = section.settings[url_id] | default: product.url | json
+
+    assign mode = '{"label":' | append: label
+    assign mode = mode | append: ',"width":' | append: width
+    assign mode = mode | append: ',"url":' | append: url
+    assign mode = mode | append: ',"variants":[' | append: variants | append: ']}'
+
+    if modes == ''
+      assign modes = mode
+    else
+      assign modes = modes | append: ',' | append: mode
+    endif
+  endfor
+-%}
+
+{%- capture props -%}
+{
+  "eyebrow": {{ section.settings.eyebrow | json }},
+  "heading": {{ section.settings.heading | json }},
+  "body": {{ section.settings.body | json }},
+  "note": {{ section.settings.note | json }},
+  "currency": {{ cart.currency.iso_code | json }},
+  "gap": {{ section.settings.gap | default: 0.25 }},
+  "modes": [{{ modes }}]
+}
+{%- endcapture -%}
+
+{%- capture fallback -%}
+<div class="sm-section sm-calc">
+  <div class="sm-container">
+    <div class="sm-calc__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="sm-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        {% render 'sm-heading', text: section.settings.heading, tag: 'h1', class: 'sm-heading sm-heading--md' %}
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <p class="sm-body sm-calc__intro">{{ section.settings.body }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- for key in keys -%}
+      {%- assign product_id = key | append: '_product' -%}
+      {%- assign product = section.settings[product_id] -%}
+      {%- if product != blank -%}
+        {%- assign label_id = key | append: '_label' -%}
+        <div class="sm-calc__card">
+          <p class="sm-eyebrow">{{ section.settings[label_id] }}</p>
+          <ul class="sm-calc__lines">
+            {%- for variant in product.variants -%}
+              <li><span>{{ variant.title }}</span><span>{{ variant.price | money }}</span></li>
+            {%- endfor -%}
+          </ul>
+          <a class="sm-button sm-button--primary" href="{{ product.url }}">Build your gang sheet</a>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if modes == '' and request.design_mode -%}
+      <p class="sm-calc__fine">Pick your gang sheet product in this section's settings to show the estimator.</p>
+    {%- endif -%}
+  </div>
+</div>
+{%- endcapture -%}
+
+{% render 'sm-island', name: 'gang-calculator', props: props, fallback: fallback %}
+
+{% schema %}
+{
+  "name": "SHEmakes DTF calculator",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Help" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "DTF *cost estimator*" },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Intro",
+      "default": "Enter each design's size and how many you need. We'll work out how many gang sheets that takes and what it costs."
+    },
+    { "type": "text", "id": "note", "label": "Small print", "info": "Added after the estimate disclaimer, e.g. your turnaround." },
+    {
+      "type": "select",
+      "id": "gap",
+      "label": "Space between designs",
+      "options": [
+        { "value": "0", "label": "None" },
+        { "value": "0.125", "label": "1/8 inch" },
+        { "value": "0.25", "label": "1/4 inch" },
+        { "value": "0.5", "label": "1/2 inch" }
+      ],
+      "default": "0.25"
+    },
+    { "type": "header", "content": "DTF" },
+    { "type": "text", "id": "dtf_label", "label": "Label", "default": "DTF" },
+    {
+      "type": "product",
+      "id": "dtf_product",
+      "label": "Gang sheet product",
+      "info": "One variant per sheet length, e.g. \"22.5 x 60\". Prices are read from it."
+    },
+    { "type": "number", "id": "dtf_width", "label": "Sheet width (inches)", "default": 22.5 },
+    { "type": "url", "id": "dtf_url", "label": "Builder link", "info": "Defaults to the product page." },
+    { "type": "header", "content": "UV DTF (optional)" },
+    { "type": "text", "id": "uv_label", "label": "Label", "default": "UV DTF" },
+    { "type": "product", "id": "uv_product", "label": "Gang sheet product" },
+    { "type": "number", "id": "uv_width", "label": "Sheet width (inches)", "default": 11 },
+    { "type": "url", "id": "uv_url", "label": "Builder link" }
+  ],
+  "presets": [{ "name": "SHEmakes DTF calculator" }]
+}
+{% endschema %}

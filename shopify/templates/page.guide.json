@@ -27,7 +27,7 @@
             "label": "Press time",
             "value": "10 sec",
             "note": "",
-            "icon": "time"
+            "icon": "timer"
           }
         },
         "f3": {
@@ -43,7 +43,7 @@
           "type": "step",
           "settings": {
             "title": "Pre-press the garment",
-            "body": "<p>Press the blank on its own for 3–5 seconds, then lift. This dries the fabric and flattens the seams, and it is the single biggest difference between a transfer that lasts and one that lifts at the edge.</p>"
+            "body": "<p>Press the blank on its own for 5 seconds, then lift. This dries the fabric and flattens the seams, and it is the single biggest difference between a transfer that lasts and one that lifts at the edge.</p>"
           }
         },
         "s2": {
@@ -70,8 +70,8 @@
         "s5": {
           "type": "step",
           "settings": {
-            "title": "Re-press for 5 seconds",
-            "body": "<p>Cover the design with parchment or a Teflon sheet and press again for 5 seconds. This sets the print into the fibres and takes the shine off. Let it cool before you fold it.</p>"
+            "title": "Final press for 10 seconds",
+            "body": "<p>Cover the design with parchment or a Teflon sheet and press again for 10 seconds. This sets the print into the fibres and takes the shine off. Let it cool before you fold it.</p>"
           }
         },
         "s6": {
@@ -192,7 +192,7 @@
         "heading": "DTF pressing *made simple*",
         "rules_heading": "Graphic requirements",
         "standfirst": "Cotton tees • Your 3 must-know settings",
-        "tips": "Firm pressure • Pre-press 5s • Final press 5s",
+        "tips": "Pre-press for 5 seconds • Press DTF for 10 seconds • Final press for 10 seconds",
         "jump_label": "Full step-by-step pressing guide",
         "cta_url": "/collections/all"
       }
